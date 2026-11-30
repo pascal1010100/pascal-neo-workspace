@@ -102,3 +102,23 @@ test('project map keeps canonical identities unique', () => {
     assert.equal(Boolean(project.githubRepoId), Boolean(project.githubRepo), `partial GitHub identity for ${project.opsId}`);
   }
 });
+
+const { deliveryKey, compareEventTime } = require('../src/lib/ops-bridge/event-contract.ts');
+test('delivery identity is provider scoped and rejects malformed IDs', () => {
+  assert.notEqual(deliveryKey('github', 'abc'), deliveryKey('vercel', 'abc'));
+  assert.throws(() => deliveryKey('github', ''));
+  assert.throws(() => deliveryKey('github', 'a:b'));
+});
+test('event ordering never substitutes receipt time for unknown provider time', () => {
+  const a = '2026-11-30T12:00:00Z', b = '2026-11-30T13:00:00Z';
+  assert.equal(compareEventTime(a,b), 'older');
+  assert.equal(compareEventTime(b,a), 'newer');
+  assert.equal(compareEventTime(a,a), 'reconcile');
+  assert.equal(compareEventTime(null,b), 'reconcile');
+  assert.equal(compareEventTime('invalid',b), 'reconcile');
+});
+test('new Company OS projects resolve by numeric GitHub ID', () => {
+  for (const [id, suffix] of [['1473627515','spiral-spirit-tattoo'],['1422633675','taylor-fractional-leadership'],['1440375458','taller-caos']]) {
+    assert.equal(OPS_PROJECTS.find(p => p.githubRepoId === id)?.opsId, 'pascaldev:' + suffix);
+  }
+});
