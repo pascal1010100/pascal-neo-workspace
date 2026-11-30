@@ -122,3 +122,14 @@ test('new Company OS projects resolve by numeric GitHub ID', () => {
     assert.equal(OPS_PROJECTS.find(p => p.githubRepoId === id)?.opsId, 'pascaldev:' + suffix);
   }
 });
+
+test('runtime identity rejects invalid provider and non-string or newline IDs', () => {
+  assert.throws(() => deliveryKey('other', 'abc'));
+  assert.throws(() => deliveryKey('github', 123));
+  assert.throws(() => deliveryKey('github', 'abc\n'));
+});
+test('ordering requires canonical UTC and rejects impossible dates', () => {
+  const b = '2026-11-30T13:00:00Z';
+  for (const a of ['2026-11-30', '2026-11-30T12:00:00', '2026-02-30T12:00:00Z']) assert.equal(compareEventTime(a,b), 'reconcile');
+  assert.equal(compareEventTime('2026-11-30T12:00:00.123Z',b), 'older');
+});
