@@ -78,6 +78,33 @@ export const OPS_PROJECTS: OpsProject[] = [
     notionPageId: "3eec52c9-d146-817d-afec-da9cd4646c7b",
     supabaseRefs: [],
   },
+  {
+    opsId: "pascaldev:spiral-spirit-tattoo",
+    notionPageId: "425c52c9-d146-81e3-8ab8-f6d1702d72b5",
+    githubRepoId: "1473627515",
+    githubRepo: "pascal1010100/spiral-spirit-tattoo",
+    vercelProjectId: "prj_9ZTKY16JqhoZ7j279isgGeBG9Iyk",
+    vercelProjectName: "spiral-spirit-tattoo",
+    supabaseRefs: [],
+  },
+  {
+    opsId: "pascaldev:taylor-fractional-leadership",
+    notionPageId: "3efc52c9-d146-8132-a8f7-f2f0469b1142",
+    githubRepoId: "1422633675",
+    githubRepo: "pascal1010100/taylor-operations-site",
+    vercelProjectId: "prj_nwXZ0Eqn5aOmRO8Pa20yCgOJ34cY",
+    vercelProjectName: "taylor-operations-site",
+    supabaseRefs: [],
+  },
+  {
+    opsId: "pascaldev:taller-caos",
+    notionPageId: "3efc52c9-d146-816a-95e0-ef485634444a",
+    githubRepoId: "1440375458",
+    githubRepo: "pascal1010100/taller-caos",
+    vercelProjectId: "prj_xJTTp9TQnF0wtABltEMxmHzEFOoH",
+    vercelProjectName: "taller-caos",
+    supabaseRefs: [],
+  },
 ];
 
 export function findProjectByGitHubRepoId(repoId: string) {
