@@ -32,7 +32,7 @@ export function deliveryKey(provider: Provider, deliveryId: string): string {
 }
 /** Unknown/equal timestamps require reconciliation, not blind overwrite. */
 export function compareEventTime(incoming: string | null, current: string | null): "newer" | "older" | "reconcile" {
-  if (!incoming || !current) return "reconcile";
+  if (typeof incoming !== "string" || typeof current !== "string" || !incoming || !current) return "reconcile";
   const utc = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/;
   if (!utc.test(incoming) || !utc.test(current)) return "reconcile";
   const a = Date.parse(incoming), b = Date.parse(current);
