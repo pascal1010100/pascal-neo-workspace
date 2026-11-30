@@ -132,4 +132,5 @@ test('ordering requires canonical UTC and rejects impossible dates', () => {
   const b = '2026-11-30T13:00:00Z';
   for (const a of ['2026-11-30', '2026-11-30T12:00:00', '2026-02-30T12:00:00Z']) assert.equal(compareEventTime(a,b), 'reconcile');
   assert.equal(compareEventTime('2026-11-30T12:00:00.123Z',b), 'older');
+  assert.equal(compareEventTime(['2026-11-30T12:00:00Z'],b), 'reconcile');
 });
